@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Palwaset Oy – Konevuokraus Sysmässä. Minikaivuri, betonimylly ja rakennustelineet. Ota yhteyttä: 040 367 5010.">
     <title>Konevuokraus | Sysmä</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +61,13 @@
             user-select: none;
             animation: snowFall linear infinite;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
     </style>
 </head>
 <body class="text-slate-100 antialiased max-w-xl mx-auto px-4 py-6 pb-20">
@@ -73,17 +81,9 @@
     <div class="snowflake text-xs" style="left: 88%; animation-duration: 17s; animation-delay: -9s;" aria-hidden="true">❄</div>
 
     <div class="relative z-10">
-        <!-- Top Bar: Name (Left) & Language Switcher (Right) -->
+        <!-- Top Bar -->
         <nav aria-label="Päävalikko" class="flex items-center justify-between gap-2 mb-4">
-            <h1 class="text-xl font-extrabold tracking-tight text-white">Palwaset Oy</h1>
-            <div class="inline-flex rounded-xl frost-pill p-1" role="group" aria-label="Kielivalinta">
-                <button id="btn-fi" onclick="setLanguage('fi')" aria-pressed="true" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition">
-                    FI
-                </button>
-                <button id="btn-en" onclick="setLanguage('en')" aria-pressed="false" class="px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition">
-                    EN
-                </button>
-            </div>
+            <span class="text-xl font-extrabold tracking-tight text-white">Palwaset Oy</span>
         </nav>
 
         <!-- Header -->
@@ -92,13 +92,13 @@
             <div class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sky-300/60 shadow-xl shadow-sky-950/70 my-2">
                 <img src="https://placehold.co/600x600?text=Harri+Palvanen" alt="Harri Palvanen" class="w-full h-full object-cover">
             </div>
-            
+
             <div class="space-y-1">
                 <h1 class="text-2xl font-extrabold tracking-tight text-white">Konevuokraus Sysmässä</h1>
                 <p id="subtitle" class="text-xs text-sky-200/80">Minikaivuri • Betonimylly • Rakennustelineet</p>
                 <p id="location" class="text-xs text-sky-300 font-semibold">📍 Runkotie 10, 18120 Heinola, Suomi</p>
             </div>
-            
+
             <!-- Action Buttons in Header -->
             <div class="pt-2 flex flex-wrap justify-center gap-2">
                 <a href="tel:+358403675010" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs hover:bg-sky-300 shadow-md shadow-sky-950/50 transition">
@@ -107,8 +107,8 @@
                 <a href="https://wa.me/358403675010" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-600/90 border border-cyan-300/30 text-white font-bold text-xs hover:bg-cyan-500 transition">
                     💬 WhatsApp
                 </a>
-                <a href="https://www.linkedin.com/in/samipyy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-700/90 border border-blue-300/30 text-white font-bold text-xs hover:bg-blue-600 transition">
-                    🔗 LinkedIn
+                <a href="https://www.facebook.com/Palwaset/directory_contact_info?locale=fi_FI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-700/90 border border-blue-300/30 text-white font-bold text-xs hover:bg-blue-600 transition">
+                    📘 Facebook
                 </a>
             </div>
         </header>
@@ -151,87 +151,6 @@
             </section>
         </main>
     </div>
-
-    <script>
-        const translations = {
-            fi: {
-                pageTitle: "Harri Palvanen | Monitoimimies Heinola – Verkkosivut, Lumityöt & Pienkorjaukset",
-                metaDesc: "Harri Palvanen – monitoimimies ja yleismies Heinolassa. Paikalliset verkkosivut, pihan käsilumityöt, hiekoitus, kodin pienkorjaukset ja laiteasennukset. Ota yhteyttä: 040 367 5010.",
-                subtitle: "Verkkosivut • Lumityöt • Jne.",
-                location: "📍 Runkotie 10, 18120 Heinola, Suomi",
-                btnCallTop: "Soita",
-                aboutTitle: "Esittely",
-                aboutText: "Hei! Olen Sami – monitoimimies Heinolasta. Hoidan niin verkkosivut ja lumityöt kuin kodin pienet korjaukset ja monenlaiset käytännön projektit.",
-                projectsTitle: "Palvelut",
-                proj1Title: "Paikallisten yritysten verkkosivut",
-                proj1Tag: "Verkkosivut",
-                proj1Desc: "Mobiiliystävällisten verkkosivujen suunnittelu, toteutus ja hakukoneoptimointi.",
-                proj2Title: "Pihojen lumityöt & kausihuolto",
-                proj2Tag: "Ulkoalueet",
-                proj2Desc: "Omakotitalojen ja piha-alueiden käsilumityöt, hiekoitus sekä pihan kunnossapito Heinolassa.",
-                proj3Title: "Kodin asennukset & pienkorjaukset",
-                proj3Tag: "Kunnossapito",
-                proj3Desc: "Kalusteiden kokoaminen, laiteasennukset, tietokoneiden käyttöönotot ja pienet puutyöt."
-            },
-            en: {
-                pageTitle: "Harri Palvanen | Handyman & Web Developer in Heinola",
-                metaDesc: "Harri Palvanen – handyman in Heinola, Finland. Local business websites, manual snow removal, sanding, small home repairs, and device installations.",
-                subtitle: "Websites • Snow Removal • Etc.",
-                location: "📍 Runkotie 10, 18120 Heinola, Finland",
-                btnCallTop: "Call",
-                aboutTitle: "About Me",
-                aboutText: "Hi! I’m Sami – a handyman from Heinola. I handle everything from websites and snow removal to small home repairs and all kinds of practical projects.",
-                projectsTitle: "Services",
-                proj1Title: "Local Business Websites",
-                proj1Tag: "Web",
-                proj1Desc: "Design, development, and local SEO optimization for mobile-first websites.",
-                proj2Title: "Snow Removal & Yard Maintenance",
-                proj2Tag: "Outdoors",
-                proj2Desc: "Manual snow shoveling, sanding, and seasonal property upkeep in Heinola.",
-                proj3Title: "Home Installations & Small Repairs",
-                proj3Tag: "Maintenance",
-                proj3Desc: "Furniture assembly, device setups, PC troubleshooting, and minor carpentry."
-            }
-        };
-
-        function setLanguage(lang) {
-            document.documentElement.lang = lang;
-            document.title = translations[lang].pageTitle;
-            const metaDescEl = document.querySelector('meta[name="description"]');
-            if (metaDescEl) metaDescEl.setAttribute('content', translations[lang].metaDesc);
-
-            document.getElementById('subtitle').textContent = translations[lang].subtitle;
-            document.getElementById('location').textContent = translations[lang].location;
-            document.getElementById('btn-call-top').textContent = translations[lang].btnCallTop;
-            document.getElementById('about-title').textContent = translations[lang].aboutTitle;
-            document.getElementById('about-text').textContent = translations[lang].aboutText;
-            document.getElementById('projects-title').textContent = translations[lang].projectsTitle;
-            document.getElementById('proj-1-title').textContent = translations[lang].proj1Title;
-            document.getElementById('proj-1-tag').textContent = translations[lang].proj1Tag;
-            document.getElementById('proj-1-desc').textContent = translations[lang].proj1Desc;
-            document.getElementById('proj-2-title').textContent = translations[lang].proj2Title;
-            document.getElementById('proj-2-tag').textContent = translations[lang].proj2Tag;
-            document.getElementById('proj-2-desc').textContent = translations[lang].proj2Desc;
-            document.getElementById('proj-3-title').textContent = translations[lang].proj3Title;
-            document.getElementById('proj-3-tag').textContent = translations[lang].proj3Tag;
-            document.getElementById('proj-3-desc').textContent = translations[lang].proj3Desc;
-
-            const btnFi = document.getElementById('btn-fi');
-            const btnEn = document.getElementById('btn-en');
-
-            if (lang === 'fi') {
-                btnFi.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition";
-                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition";
-                btnFi.setAttribute('aria-pressed', 'true');
-                btnEn.setAttribute('aria-pressed', 'false');
-            } else {
-                btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition";
-                btnFi.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition";
-                btnEn.setAttribute('aria-pressed', 'true');
-                btnFi.setAttribute('aria-pressed', 'false');
-            }
-        }
-    </script>
 
 </body>
 </html>
