@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sami Pyy | Monitoimimies</title>
+    <title>Konevuokraus | Sysmä</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,36 +65,37 @@
 <body class="text-slate-100 antialiased max-w-xl mx-auto px-4 py-6 pb-20">
 
     <!-- Subtle Winter Snowflakes -->
-    <div class="snowflake text-xs" style="left: 8%; animation-duration: 14s; animation-delay: -2s;">❄</div>
-    <div class="snowflake text-sm" style="left: 22%; animation-duration: 18s; animation-delay: -7s;">❅</div>
-    <div class="snowflake text-[10px]" style="left: 38%; animation-duration: 13s; animation-delay: -4s;">•</div>
-    <div class="snowflake text-xs" style="left: 56%; animation-duration: 19s; animation-delay: -11s;">❄</div>
-    <div class="snowflake text-sm" style="left: 73%; animation-duration: 15s; animation-delay: -5s;">❅</div>
-    <div class="snowflake text-xs" style="left: 88%; animation-duration: 17s; animation-delay: -9s;">❄</div>
+    <div class="snowflake text-xs" style="left: 8%; animation-duration: 14s; animation-delay: -2s;" aria-hidden="true">❄</div>
+    <div class="snowflake text-sm" style="left: 22%; animation-duration: 18s; animation-delay: -7s;" aria-hidden="true">❅</div>
+    <div class="snowflake text-[10px]" style="left: 38%; animation-duration: 13s; animation-delay: -4s;" aria-hidden="true">•</div>
+    <div class="snowflake text-xs" style="left: 56%; animation-duration: 19s; animation-delay: -11s;" aria-hidden="true">❄</div>
+    <div class="snowflake text-sm" style="left: 73%; animation-duration: 15s; animation-delay: -5s;" aria-hidden="true">❅</div>
+    <div class="snowflake text-xs" style="left: 88%; animation-duration: 17s; animation-delay: -9s;" aria-hidden="true">❄</div>
 
     <div class="relative z-10">
-        <!-- Language Switcher -->
-        <div class="flex justify-end mb-2">
-            <div class="inline-flex rounded-xl frost-pill p-1">
-                <button id="btn-fi" onclick="setLanguage('fi')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition">
+        <!-- Top Bar: Name (Left) & Language Switcher (Right) -->
+        <nav aria-label="Päävalikko" class="flex items-center justify-between gap-2 mb-4">
+            <h1 class="text-xl font-extrabold tracking-tight text-white">Palwaset Oy</h1>
+            <div class="inline-flex rounded-xl frost-pill p-1" role="group" aria-label="Kielivalinta">
+                <button id="btn-fi" onclick="setLanguage('fi')" aria-pressed="true" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition">
                     FI
                 </button>
-                <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition">
+                <button id="btn-en" onclick="setLanguage('en')" aria-pressed="false" class="px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition">
                     EN
                 </button>
             </div>
-        </div>
+        </nav>
 
         <!-- Header -->
         <header class="text-center space-y-4 mb-6">
             <!-- Circular Profile Image Container -->
             <div class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sky-300/60 shadow-xl shadow-sky-950/70 my-2">
-                <img src="https://placehold.co/600x600?text=Sami+Pyy" alt="Sami Pyy" class="w-full h-full object-cover">
+                <img src="https://placehold.co/600x600?text=Harri+Palvanen" alt="Harri Palvanen" class="w-full h-full object-cover">
             </div>
             
             <div class="space-y-1">
-                <h1 class="text-2xl font-extrabold tracking-tight text-white">Sami Pyy</h1>
-                <p id="subtitle" class="text-xs text-sky-200/80">Verkkosivut • Lumityöt  • Muut</p>
+                <h1 class="text-2xl font-extrabold tracking-tight text-white">Konevuokraus Sysmässä</h1>
+                <p id="subtitle" class="text-xs text-sky-200/80">Minikaivuri • Betonimylly • Rakennustelineet</p>
                 <p id="location" class="text-xs text-sky-300 font-semibold">📍 Runkotie 10, 18120 Heinola, Suomi</p>
             </div>
             
@@ -112,66 +113,70 @@
             </div>
         </header>
 
-        <!-- Introduction Section -->
-        <section class="frost-card p-4 rounded-2xl text-center mb-8">
-            <h2 id="about-title" class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-2">Esittely</h2>
-            <p id="about-text" class="text-xs text-slate-200/90 leading-relaxed">
-                Hei! Olen Sami – yleismies Heinolasta. Hoidan niin verkkosivut ja lumityöt kuin kodin pienet korjaukset ja monenlaiset käytännön projektit.
-            </p>
-        </section>
+        <main>
+            <!-- Introduction Section -->
+            <section aria-labelledby="about-title" class="frost-card p-4 rounded-2xl text-center mb-8">
+                <h2 id="about-title" class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-2">Esittely</h2>
+                <p id="about-text" class="text-xs text-slate-200/90 leading-relaxed">
+                    Hei! Olen Harri – konevuokraaja Sysmästä. Hoidan niin pienet kuin suuretkin urakat. Facebook sivulta löydät tarkemman kuvauksen vuokrattavista välineistä.
+                </p>
+            </section>
 
-        <!-- Services -->
-        <section class="space-y-4">
-            <h2 id="projects-title" class="text-sm font-bold text-sky-200/80 uppercase tracking-wider">Palvelut</h2>
-            <div class="grid grid-cols-1 gap-3">
-                <div class="frost-card p-4 rounded-2xl">
-                    <div class="flex justify-between items-start gap-2">
-                        <h3 id="proj-1-title" class="font-bold text-sm text-sky-300">Paikallisten yritysten verkkosivut</h3>
-                        <span id="proj-1-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Verkkosivut</span>
-                    </div>
-                    <p id="proj-1-desc" class="text-xs text-slate-200/85 mt-1.5">Mobiiliystävällisten verkkosivujen suunnittelu, toteutus ja hakukoneoptimointi.</p>
+            <!-- Services -->
+            <section aria-labelledby="projects-title" class="space-y-4">
+                <h2 id="projects-title" class="text-sm font-bold text-sky-200/80 uppercase tracking-wider">Vuokrattavat koneet</h2>
+                <div class="grid grid-cols-1 gap-3">
+                    <article class="frost-card p-4 rounded-2xl">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 id="proj-1-title" class="font-bold text-sm text-sky-300">Kaivuri 1</h3>
+                            <span id="proj-1-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Minikaivurit</span>
+                        </div>
+                        <p id="proj-1-desc" class="text-xs text-slate-200/85 mt-1.5">......</p>
+                    </article>
+                    <article class="frost-card p-4 rounded-2xl">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 id="proj-2-title" class="font-bold text-sm text-sky-300">Betonimylly 1</h3>
+                            <span id="proj-2-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Betonimyllyt</span>
+                        </div>
+                        <p id="proj-2-desc" class="text-xs text-slate-200/85 mt-1.5">.....</p>
+                    </article>
+                    <article class="frost-card p-4 rounded-2xl">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 id="proj-3-title" class="font-bold text-sm text-sky-300">Rakennusteline 1</h3>
+                            <span id="proj-3-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Rakennustelineet</span>
+                        </div>
+                        <p id="proj-3-desc" class="text-xs text-slate-200/85 mt-1.5">....</p>
+                    </article>
                 </div>
-                <div class="frost-card p-4 rounded-2xl">
-                    <div class="flex justify-between items-start gap-2">
-                        <h3 id="proj-2-title" class="font-bold text-sm text-sky-300">Pihojen lumityöt & kausihuolto</h3>
-                        <span id="proj-2-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Ulkoalueet</span>
-                    </div>
-                    <p id="proj-2-desc" class="text-xs text-slate-200/85 mt-1.5">Omakotitalojen ja piha-alueiden lumenauraus, hiekoitus sekä pihan kunnossapito Heinolassa.</p>
-                </div>
-                <div class="frost-card p-4 rounded-2xl">
-                    <div class="flex justify-between items-start gap-2">
-                        <h3 id="proj-3-title" class="font-bold text-sm text-sky-300">Kodin asennukset & pienkorjaukset</h3>
-                        <span id="proj-3-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Kunnossapito</span>
-                    </div>
-                    <p id="proj-3-desc" class="text-xs text-slate-200/85 mt-1.5">Kalusteiden kokoaminen, laiteasennukset, tietokoneiden käyttöönotot ja pienet puutyöt.</p>
-                </div>
-            </div>
-        </section>
+            </section>
+        </main>
     </div>
 
     <script>
         const translations = {
             fi: {
-                pageTitle: "Sami Pyy | Monitoimimies",
-                subtitle: "Verkkosivut • Lumityöt  • Muut",
+                pageTitle: "Harri Palvanen | Monitoimimies Heinola – Verkkosivut, Lumityöt & Pienkorjaukset",
+                metaDesc: "Harri Palvanen – monitoimimies ja yleismies Heinolassa. Paikalliset verkkosivut, pihan käsilumityöt, hiekoitus, kodin pienkorjaukset ja laiteasennukset. Ota yhteyttä: 040 367 5010.",
+                subtitle: "Verkkosivut • Lumityöt • Jne.",
                 location: "📍 Runkotie 10, 18120 Heinola, Suomi",
                 btnCallTop: "Soita",
                 aboutTitle: "Esittely",
-                aboutText: "Hei! Olen Sami – yleismies Heinolasta. Hoidan niin verkkosivut ja lumityöt kuin kodin pienet korjaukset ja monenlaiset käytännön projektit.",
+                aboutText: "Hei! Olen Sami – monitoimimies Heinolasta. Hoidan niin verkkosivut ja lumityöt kuin kodin pienet korjaukset ja monenlaiset käytännön projektit.",
                 projectsTitle: "Palvelut",
                 proj1Title: "Paikallisten yritysten verkkosivut",
                 proj1Tag: "Verkkosivut",
                 proj1Desc: "Mobiiliystävällisten verkkosivujen suunnittelu, toteutus ja hakukoneoptimointi.",
                 proj2Title: "Pihojen lumityöt & kausihuolto",
                 proj2Tag: "Ulkoalueet",
-                proj2Desc: "Omakotitalojen ja piha-alueiden lumenauraus, hiekoitus sekä pihan kunnossapito Heinolassa.",
+                proj2Desc: "Omakotitalojen ja piha-alueiden käsilumityöt, hiekoitus sekä pihan kunnossapito Heinolassa.",
                 proj3Title: "Kodin asennukset & pienkorjaukset",
                 proj3Tag: "Kunnossapito",
                 proj3Desc: "Kalusteiden kokoaminen, laiteasennukset, tietokoneiden käyttöönotot ja pienet puutyöt."
             },
             en: {
-                pageTitle: "Sami Pyy | Jack of All Trades",
-                subtitle: "Websites • Snow Removal • Other",
+                pageTitle: "Harri Palvanen | Handyman & Web Developer in Heinola",
+                metaDesc: "Harri Palvanen – handyman in Heinola, Finland. Local business websites, manual snow removal, sanding, small home repairs, and device installations.",
+                subtitle: "Websites • Snow Removal • Etc.",
                 location: "📍 Runkotie 10, 18120 Heinola, Finland",
                 btnCallTop: "Call",
                 aboutTitle: "About Me",
@@ -182,7 +187,7 @@
                 proj1Desc: "Design, development, and local SEO optimization for mobile-first websites.",
                 proj2Title: "Snow Removal & Yard Maintenance",
                 proj2Tag: "Outdoors",
-                proj2Desc: "Residential snow clearing, sanding, and seasonal property upkeep in Heinola.",
+                proj2Desc: "Manual snow shoveling, sanding, and seasonal property upkeep in Heinola.",
                 proj3Title: "Home Installations & Small Repairs",
                 proj3Tag: "Maintenance",
                 proj3Desc: "Furniture assembly, device setups, PC troubleshooting, and minor carpentry."
@@ -192,6 +197,8 @@
         function setLanguage(lang) {
             document.documentElement.lang = lang;
             document.title = translations[lang].pageTitle;
+            const metaDescEl = document.querySelector('meta[name="description"]');
+            if (metaDescEl) metaDescEl.setAttribute('content', translations[lang].metaDesc);
 
             document.getElementById('subtitle').textContent = translations[lang].subtitle;
             document.getElementById('location').textContent = translations[lang].location;
@@ -215,9 +222,13 @@
             if (lang === 'fi') {
                 btnFi.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition";
                 btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition";
+                btnFi.setAttribute('aria-pressed', 'true');
+                btnEn.setAttribute('aria-pressed', 'false');
             } else {
                 btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition";
                 btnFi.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-sky-100/70 hover:text-white transition";
+                btnEn.setAttribute('aria-pressed', 'true');
+                btnFi.setAttribute('aria-pressed', 'false');
             }
         }
     </script>
