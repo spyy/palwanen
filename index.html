@@ -12,101 +12,80 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background:
-                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
-                radial-gradient(circle at 85% 15%, rgba(125, 211, 252, 0.12), transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.14), transparent 50%),
-                linear-gradient(180deg, #071324 0%, #0b1d36 48%, #071324 100%);
+            background-color: #0c0f14;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 18%, rgba(217, 119, 6, 0.10), transparent 45%),
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(180deg, #0b0e13 0%, #121720 55%, #090c10 100%);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
         }
 
-        .frost-card {
-            background: rgba(15, 34, 61, 0.68);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(186, 230, 253, 0.18);
-            box-shadow: 0 12px 32px -8px rgba(2, 12, 27, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        .machine-card {
+            background: rgba(20, 26, 36, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-left: 3px solid rgba(245, 158, 11, 0.75);
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
         }
 
-        .frost-pill {
-            background: rgba(12, 29, 53, 0.75);
-            border: 1px solid rgba(186, 230, 253, 0.22);
+        .spec-badge {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fbbf24;
         }
 
-        @keyframes snowFall {
-            0% {
-                transform: translateY(-12vh) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.75;
-            }
-            85% {
-                opacity: 0.65;
-            }
-            100% {
-                transform: translateY(105vh) translateX(24px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .snowflake {
-            position: fixed;
-            top: -10vh;
-            color: rgba(224, 242, 254, 0.55);
-            pointer-events: none;
-            z-index: 0;
-            user-select: none;
-            animation: snowFall linear infinite;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .snowflake {
-                animation: none;
-                display: none;
-            }
+        .hazard-stripe {
+            height: 4px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #f59e0b,
+                #f59e0b 10px,
+                #18181b 10px,
+                #18181b 20px
+            );
+            opacity: 0.85;
         }
     </style>
 </head>
 <body class="text-slate-100 antialiased max-w-xl mx-auto px-4 py-6 pb-20">
 
-    <!-- Subtle Winter Snowflakes -->
-    <div class="snowflake text-xs" style="left: 8%; animation-duration: 14s; animation-delay: -2s;" aria-hidden="true">❄</div>
-    <div class="snowflake text-sm" style="left: 22%; animation-duration: 18s; animation-delay: -7s;" aria-hidden="true">❅</div>
-    <div class="snowflake text-[10px]" style="left: 38%; animation-duration: 13s; animation-delay: -4s;" aria-hidden="true">•</div>
-    <div class="snowflake text-xs" style="left: 56%; animation-duration: 19s; animation-delay: -11s;" aria-hidden="true">❄</div>
-    <div class="snowflake text-sm" style="left: 73%; animation-duration: 15s; animation-delay: -5s;" aria-hidden="true">❅</div>
-    <div class="snowflake text-xs" style="left: 88%; animation-duration: 17s; animation-delay: -9s;" aria-hidden="true">❄</div>
-
     <div class="relative z-10">
+        <!-- Top Hazard Accent -->
+        <div class="hazard-stripe rounded-full mb-4" aria-hidden="true"></div>
+
         <!-- Top Bar -->
-        <nav aria-label="Päävalikko" class="flex items-center justify-between gap-2 mb-4">
+        <nav aria-label="Päävalikko" class="flex items-center justify-between gap-2 mb-5">
             <span class="text-xl font-extrabold tracking-tight text-white">Palwaset Oy</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Konevuokraus</span>
         </nav>
 
         <!-- Header -->
-        <header class="text-center space-y-4 mb-6">
+        <header class="text-center space-y-4 mb-7">
             <!-- Circular Profile Image Container -->
-            <div class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-sky-300/60 shadow-xl shadow-sky-950/70 my-2">
+            <div class="relative w-44 h-44 mx-auto rounded-full overflow-hidden border-2 border-amber-400/70 shadow-xl shadow-black/70 my-2">
                 <img src="https://placehold.co/600x600?text=Harri+Palvanen" alt="Harri Palvanen" class="w-full h-full object-cover">
             </div>
 
             <div class="space-y-1">
                 <h1 class="text-2xl font-extrabold tracking-tight text-white">Konevuokraus Sysmässä</h1>
-                <p id="subtitle" class="text-xs text-sky-200/80">Minikaivuri • Betonimylly • Rakennustelineet</p>
+                <p id="subtitle" class="text-xs font-medium text-slate-300">Minikaivuri • Betonimylly • Rakennustelineet</p>
             </div>
 
             <!-- Action Buttons in Header -->
             <div class="pt-2 flex flex-wrap justify-center gap-2">
-                <a href="tel:+358403675010" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs hover:bg-sky-300 shadow-md shadow-sky-950/50 transition">
+                <a href="tel:+358403675010" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs hover:bg-amber-300 shadow-md shadow-amber-950/50 transition">
                     📞 <span id="btn-call-top">Soita</span>
                 </a>
-                <a href="https://wa.me/358403675010" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-600/90 border border-cyan-300/30 text-white font-bold text-xs hover:bg-cyan-500 transition">
+                <a href="https://wa.me/358403675010" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-800/90 border border-slate-600/50 text-slate-100 font-bold text-xs hover:bg-zinc-700 transition">
                     💬 WhatsApp
                 </a>
-                <a href="https://www.facebook.com/Palwaset/directory_contact_info?locale=fi_FI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-700/90 border border-blue-300/30 text-white font-bold text-xs hover:bg-blue-600 transition">
+                <a href="https://www.facebook.com/Palwaset/directory_contact_info?locale=fi_FI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-800/90 border border-slate-600/50 text-slate-100 font-bold text-xs hover:bg-zinc-700 transition">
                     📘 Facebook
                 </a>
             </div>
@@ -114,8 +93,8 @@
 
         <main>
             <!-- Introduction Section -->
-            <section aria-labelledby="about-title" class="frost-card p-4 rounded-2xl text-center mb-8">
-                <h2 id="about-title" class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-2">Esittely</h2>
+            <section aria-labelledby="about-title" class="machine-card p-4 rounded-2xl text-center mb-8">
+                <h2 id="about-title" class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Esittely</h2>
                 <p id="about-text" class="text-xs text-slate-200/90 leading-relaxed">
                     Hei! Olen Harri – konevuokraaja Sysmästä. Hoidan niin pienet kuin suuretkin urakat. Facebook sivulta löydät tarkemman kuvauksen vuokrattavista välineistä.
                 </p>
@@ -123,28 +102,28 @@
 
             <!-- Services -->
             <section aria-labelledby="projects-title" class="space-y-4">
-                <h2 id="projects-title" class="text-sm font-bold text-sky-200/80 uppercase tracking-wider">Vuokrattavat koneet</h2>
+                <h2 id="projects-title" class="text-sm font-bold text-slate-200 uppercase tracking-wider">Vuokrattavat koneet</h2>
                 <div class="grid grid-cols-1 gap-3">
-                    <article class="frost-card p-4 rounded-2xl">
+                    <article class="machine-card p-4 rounded-2xl">
                         <div class="flex justify-between items-start gap-2">
-                            <h3 id="proj-1-title" class="font-bold text-sm text-sky-300">Kaivuri 1</h3>
-                            <span id="proj-1-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Minikaivurit</span>
+                            <h3 id="proj-1-title" class="font-bold text-sm text-white">Kaivuri 1</h3>
+                            <span id="proj-1-tag" class="text-[10px] font-semibold spec-badge px-2 py-0.5 rounded-md whitespace-nowrap">Minikaivurit</span>
                         </div>
-                        <p id="proj-1-desc" class="text-xs text-slate-200/85 mt-1.5">......</p>
+                        <p id="proj-1-desc" class="text-xs text-slate-300/85 mt-1.5">......</p>
                     </article>
-                    <article class="frost-card p-4 rounded-2xl">
+                    <article class="machine-card p-4 rounded-2xl">
                         <div class="flex justify-between items-start gap-2">
-                            <h3 id="proj-2-title" class="font-bold text-sm text-sky-300">Betonimylly 1</h3>
-                            <span id="proj-2-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Betonimyllyt</span>
+                            <h3 id="proj-2-title" class="font-bold text-sm text-white">Betonimylly 1</h3>
+                            <span id="proj-2-tag" class="text-[10px] font-semibold spec-badge px-2 py-0.5 rounded-md whitespace-nowrap">Betonimyllyt</span>
                         </div>
-                        <p id="proj-2-desc" class="text-xs text-slate-200/85 mt-1.5">.....</p>
+                        <p id="proj-2-desc" class="text-xs text-slate-300/85 mt-1.5">.....</p>
                     </article>
-                    <article class="frost-card p-4 rounded-2xl">
+                    <article class="machine-card p-4 rounded-2xl">
                         <div class="flex justify-between items-start gap-2">
-                            <h3 id="proj-3-title" class="font-bold text-sm text-sky-300">Rakennusteline 1</h3>
-                            <span id="proj-3-tag" class="text-[10px] text-sky-100 frost-pill px-2 py-0.5 rounded-md whitespace-nowrap">Rakennustelineet</span>
+                            <h3 id="proj-3-title" class="font-bold text-sm text-white">Rakennusteline 1</h3>
+                            <span id="proj-3-tag" class="text-[10px] font-semibold spec-badge px-2 py-0.5 rounded-md whitespace-nowrap">Rakennustelineet</span>
                         </div>
-                        <p id="proj-3-desc" class="text-xs text-slate-200/85 mt-1.5">....</p>
+                        <p id="proj-3-desc" class="text-xs text-slate-300/85 mt-1.5">....</p>
                     </article>
                 </div>
             </section>
